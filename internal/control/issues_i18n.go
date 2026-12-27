@@ -70,6 +70,8 @@ func normalizeIssueLang(lang string) string {
 		return "es"
 	case s == "fr" || strings.HasPrefix(s, "fr-"):
 		return "fr"
+	case s == "ru" || strings.HasPrefix(s, "ru-"):
+		return "ru"
 	default:
 		return "en"
 	}
@@ -159,6 +161,20 @@ var localizedActionLabels = map[string]map[IssueActionKind]string{
 		ActionResumeWhenSafe:     "Reprendre",
 		ActionEndSession:         "Arrêter la session",
 		ActionDismiss:            "Fermer",
+	},
+	"ru": {
+		ActionOpenScreenSettings: "Открыть настройки записи экрана",
+		ActionOpenMicSettings:    "Открыть настройки микрофона",
+		ActionRecheckPermissions: "Проверить разрешения",
+		ActionRestartAfterTCC:    "Перезапустить",
+		ActionContinueTextOnly:   "Продолжить текстом",
+		ActionOpenSettings:       "Открыть настройки",
+		ActionRetrySession:       "Повторить подключение",
+		ActionSwitchProvider:     "Сменить провайдера",
+		ActionTryOfflineSandbox:  "Открыть песочницу",
+		ActionResumeWhenSafe:     "Продолжить, когда безопасно",
+		ActionEndSession:         "Завершить сессию",
+		ActionDismiss:            "Понятно",
 	},
 }
 
@@ -306,6 +322,30 @@ var localizedIssueTexts = map[string]map[IssueCode]localizedIssueCopy{
 		IssueCaptureTransientBusy:          {"L'écran changeait", "Une fenêtre a bougé pendant la capture ; rien n'a été utilisé. Réessayez ensuite."},
 		IssueOfflineSandboxTextOnly:        {"Le sandbox hors ligne accepte uniquement le texte", "Vous êtes en mode d'entraînement sans autorisation. Utilisez le texte ou configurez un fournisseur pour la voix."},
 		IssueCustomHTTPTextOnly:            {"Les modèles HTTP personnalisés n'acceptent que texte et capture", "Ce point de terminaison n'accepte pas l'audio brut. Posez votre question par écrit ou passez à un fournisseur vocal en temps réel."},
+	},
+	"ru": {
+		IssueScreenPermissionRequired:      {"Нужно разрешение на запись экрана", "Тьютор только наблюдает за разрешённым экраном и никогда не управляет мышью и клавиатурой. Можно сначала попробовать офлайн-песочницу."},
+		IssueScreenPermissionRestartNeeded: {"Перезапустите Dive Makeup, чтобы применить разрешение", "В macOS доступ к записи экрана обычно включается после перезапуска приложения."},
+		IssueMicPermissionDenied:           {"Микрофон недоступен (текст работает)", "Микрофон необязателен. Разрешите его в настройках системы для голоса или продолжайте текстом."},
+		IssueAPIKeyMissing:                 {"API-ключ не настроен", "Сохраните API-ключ в Центре управления (он хранится в защищённом хранилище ОС) или попробуйте офлайн-песочницу."},
+		IssueAPIKeyRejected:                {"Ошибка аутентификации у провайдера", "Провайдер отклонил текущие учётные данные. Проверьте ключ в Центре управления или смените провайдера."},
+		IssueWorkspaceIDRequired:           {"Некорректный Workspace ID", "Введите корректный DNS-идентификатор рабочего пространства или оставьте поле пустым."},
+		IssueSecretStoreUnavailable:        {"Хранилище учётных данных ОС недоступно или заблокировано", "Не удалось получить доступ к хранилищу ОС. Разблокируйте его или включите офлайн-режим."},
+		IssueNoAuthorizedDisplay:           {"Не выбран разрешённый монитор", "Нет доступного разрешённого монитора (или закреплённый монитор отключён). Показ экрана остановлен; выберите монитор в разделе «Экран и разрешения»."},
+		IssueSensitiveWindowPaused:         {"Пауза: чувствительное окно или защищённый ввод", "Обнаружен менеджер паролей, экран входа/блокировки, защищённое поле или защищённый терминал. Захват экрана и микрофона приостановлен."},
+		IssueSelfPollutionDetected:         {"Исключение собственных окон не сработало — отправка заблокирована", "Dive Makeup обнаружил попадание собственных окон в кадр и заблокировал отправку. Перезапустите сессию."},
+		IssueExclusionDegraded:             {"Включено резервное маскирование окон", "Некоторые окна Dive Makeup не исключены средствами ОС — перед кодированием применяется маскирование."},
+		IssueNetworkDisconnected:           {"Ошибка сессии в реальном времени", "Не удалось завершить операцию. Проверьте подключение и повторите или откройте настройки."},
+		IssueBudgetSoftWarning:             {"Достигнут порог предупреждения о стоимости сессии", "Можно продолжить, изменить лимиты в настройках или завершить сессию."},
+		IssueBudgetHardLimitReached:        {"Достигнут жёсткий лимит бюджета или длительности", "Для защиты бюджета сессия автоматически остановлена. Измените лимиты в настройках перед новой сессией."},
+		IssueHotkeyUnavailable:             {"Глобальная горячая клавиша занята", "Сочетание может конфликтовать с другим ПО. Кнопки панели и меню в трее по-прежнему доступны."},
+		IssueTogglePTTTimeout:              {"Запись голоса прервана по лимиту времени", "Голосовая запись достигла максимальной длительности и отменена без отправки модели."},
+		IssueReauthorizationRequired:       {"Чувствительные настройки изменены — сессия завершена", "Провайдер, показ экрана, микрофон или правила приватности изменены. Начните новую сессию."},
+		IssueSessionNotStarted:             {"Нет активной сессии", "Запустите сессию перед голосовым вводом или проверьте настройки ИИ-модели."},
+		IssueCaptureBackendUnavailable:     {"Захват экрана недоступен в этой среде", "Нативный захват экрана недоступен (в Linux Wayland проверьте xdg-desktop-portal и PipeWire; в X11 — DISPLAY). Можно отключить показ экрана в настройках для режима только голос/текст."},
+		IssueCaptureTransientBusy:          {"Экран меняется — повторите попытку", "Активное окно или расположение мониторов изменились во время захвата, проверка безопасно прервана. Повторите, когда анимация успокоится."},
+		IssueOfflineSandboxTextOnly:        {"Офлайн-песочница работает только с текстом", "Включён режим практики без разрешений. Используйте «Спросить» для текстовых вопросов или настройте провайдера для голоса."},
+		IssueCustomHTTPTextOnly:            {"Свои HTTP-модели принимают только текст и скриншоты", "Этот адрес не принимает сырое аудио. Отправляйте текстовые вопросы или переключитесь на провайдера реального голоса."},
 	},
 }
 

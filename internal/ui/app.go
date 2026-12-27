@@ -5346,7 +5346,7 @@ func formatExecTaskStage(lang Language, st uiclient.ExecTaskStatus) string {
 		if q := sanitizeDiagDetail(st.ClarifyQuestion); q != "" {
 			return c.ExecStagePaused + ": " + q
 		}
-		if det := cleanSlogErrorDetail(sanitizeDiagDetail(st.Detail)); det != "" {
+		if det := localizeExecDetail(lang, cleanSlogErrorDetail(sanitizeDiagDetail(st.Detail))); det != "" {
 			return c.ExecStagePaused + ": " + det
 		}
 		if sum := localizeCanonicalExecSummary(lang, sanitizeDiagDetail(st.Summary)); sum != "" {
@@ -5356,12 +5356,12 @@ func formatExecTaskStage(lang Language, st uiclient.ExecTaskStatus) string {
 	case "cancelled":
 		return c.ExecStageCancelled
 	case "denied":
-		if det := cleanSlogErrorDetail(sanitizeDiagDetail(st.Detail)); det != "" {
+		if det := localizeExecDetail(lang, cleanSlogErrorDetail(sanitizeDiagDetail(st.Detail))); det != "" {
 			return c.ExecStagePaused + ": " + det
 		}
 		return c.ExecStagePaused
 	case "failed":
-		if det := cleanSlogErrorDetail(sanitizeDiagDetail(st.Detail)); det != "" {
+		if det := localizeExecDetail(lang, cleanSlogErrorDetail(sanitizeDiagDetail(st.Detail))); det != "" {
 			return c.ExecStageFailed + ": " + det
 		}
 		return c.ExecStageFailed
@@ -16198,6 +16198,8 @@ func emptyVoiceHintLabel(lang Language) string {
 		return "No se detectó voz — inténtalo de nuevo"
 	case LangFR:
 		return "Aucune voix détectée — veuillez réessayer"
+	case LangRU:
+		return "Речь не распознана — попробуйте ещё раз"
 	default:
 		return "No speech detected — please try again"
 	}

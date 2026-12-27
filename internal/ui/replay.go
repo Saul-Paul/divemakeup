@@ -485,6 +485,11 @@ func replayTaskStatusText(lang Language, status string) string {
 	if st == "canceled" {
 		st = "cancelled"
 	}
+	if lang == LangRU {
+		if s, ok := ruLookup(ruReplay, "task_"+st); ok {
+			return s
+		}
+	}
 	if e, ok := replayI18nDict["task_"+st]; ok {
 		return e.pick(lang)
 	}
@@ -499,7 +504,15 @@ func formatReplayTaskHeader(lang Language, title, status string, hasMore bool) s
 	}
 	header := fmt.Sprintf("%s [%s]", t, replayTaskStatusText(lang, status))
 	if hasMore {
-		header += " " + replayI18nDict["task_has_more"].pick(lang)
+		if lang == LangRU {
+			if s, ok := ruLookup(ruReplay, "task_has_more"); ok {
+				header += " " + s
+			} else {
+				header += " " + replayI18nDict["task_has_more"].pick(lang)
+			}
+		} else {
+			header += " " + replayI18nDict["task_has_more"].pick(lang)
+		}
 	}
 	return header
 }
@@ -507,6 +520,14 @@ func formatReplayTaskHeader(lang Language, title, status string, hasMore bool) s
 // replayKindText names an action in plain localized words; unknown kinds fall back to kind_unknown.
 func replayKindText(lang Language, kind string) string {
 	k := strings.ToLower(strings.TrimSpace(kind))
+	if lang == LangRU {
+		if s, ok := ruLookup(ruReplay, "kind_"+k); ok {
+			return s
+		}
+		if s, ok := ruLookup(ruReplay, "kind_unknown"); ok {
+			return s
+		}
+	}
 	if e, ok := replayI18nDict["kind_"+k]; ok {
 		return e.pick(lang)
 	}
@@ -518,6 +539,14 @@ func replayOutcomeText(lang Language, outcome string) string {
 	o := strings.ToLower(strings.TrimSpace(outcome))
 	if o == "canceled" {
 		o = "cancelled"
+	}
+	if lang == LangRU {
+		if s, ok := ruLookup(ruReplay, "outcome_"+o); ok {
+			return s
+		}
+		if s, ok := ruLookup(ruReplay, "outcome_unknown"); ok {
+			return s
+		}
 	}
 	if e, ok := replayI18nDict["outcome_"+o]; ok {
 		return e.pick(lang)

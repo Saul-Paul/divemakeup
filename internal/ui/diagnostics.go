@@ -392,7 +392,7 @@ func BuildSanitizedSupportReport(
 		GeneratedAtUTC:      time.Now().UTC().Format(time.RFC3339),
 		GOOS:                runtime.GOOS,
 		GOARCH:              runtime.GOARCH,
-		Language:            sanitizeSupportEnum(cfg.UI.Language, []string{"system", "zh", "en", "zh-tw", "ja", "de", "ko", "es", "fr"}, "system"),
+		Language:            sanitizeSupportEnum(cfg.UI.Language, []string{"system", "zh", "en", "zh-tw", "ja", "de", "ko", "es", "fr", "ru"}, "system"),
 		Theme:               sanitizeSupportEnum(cfg.UI.Theme, []string{"light", "dark", "system"}, "light"),
 		LiveBarDock:         string(cfg.UI.EffectiveLiveBarDock()),
 		ActiveProvider:      sanitizeSupportEnum(string(cfg.Provider.Active), []string{"mock", "qwen", "gemini", "openai", "doubao", "custom"}, "mock"),

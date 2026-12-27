@@ -119,6 +119,11 @@ var v0716Labels = map[string]struct{ zh, tw, en, ja, de, ko, es, fr string }{
 }
 
 func v0716Label(lang Language, key string) string {
+	if lang == LangRU {
+		if s, ok := ruLookup(ruV0716, key); ok {
+			return s
+		}
+	}
 	row, ok := v0716Labels[key]
 	if !ok {
 		return key

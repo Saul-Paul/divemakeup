@@ -488,6 +488,8 @@ func profileLabel(lang Language, key string) string {
 			return "Perfil"
 		case LangFR:
 			return "Profil"
+		case LangRU:
+			return "Профиль"
 		default:
 			return "Profile"
 		}
@@ -507,6 +509,8 @@ func profileLabel(lang Language, key string) string {
 			return "Nube gratis"
 		case LangFR:
 			return "Cloud gratuit"
+		case LangRU:
+			return "Бесплатное облако"
 		default:
 			return "Free Cloud"
 		}
@@ -526,6 +530,8 @@ func profileLabel(lang Language, key string) string {
 			return "Sin conexión"
 		case LangFR:
 			return "Hors ligne"
+		case LangRU:
+			return "Офлайн-практика"
 		default:
 			return "Offline"
 		}
@@ -545,6 +551,8 @@ func profileLabel(lang Language, key string) string {
 			return "Local"
 		case LangFR:
 			return "Local"
+		case LangRU:
+			return "Локально"
 		default:
 			return "Local"
 		}
@@ -564,6 +572,8 @@ func profileLabel(lang Language, key string) string {
 			return "Híbrido"
 		case LangFR:
 			return "Hybride"
+		case LangRU:
+			return "Гибрид"
 		default:
 			return "Hybrid"
 		}
@@ -583,6 +593,8 @@ func profileLabel(lang Language, key string) string {
 			return "Avanzado"
 		case LangFR:
 			return "Haut de gamme"
+		case LangRU:
+			return "Флагман облака"
 		default:
 			return "Flagship"
 		}
@@ -591,7 +603,24 @@ func profileLabel(lang Language, key string) string {
 	}
 }
 
+var v030RU = map[string]string{
+	"sub_grounding":    "Привязка к экрану",
+	"sub_speech":       "Речь",
+	"grounding_title":  "Использовать отдельную модель привязки к экрану",
+	"grounding_mode":   "Режим привязки к экрану",
+	"stt_title":        "Отдельное распознавание речи (добавляет голос пользовательским моделям)",
+	"tts_title":        "Отдельное озвучивание ответов",
+	"text_only_mute":   "Только текстовые ответы (без звука)",
+	"disable_thinking": "Отключить глубокое рассуждение (быстрее)",
+	"prefix_mismatch":  "Префикс API-ключа не соответствует выбранному провайдеру; сохранение заблокировано",
+}
+
 func v030Label(lang Language, key string) string {
+	if lang == LangRU {
+		if s, ok := v030RU[key]; ok {
+			return s
+		}
+	}
 	type tr struct{ zh, tw, en, ja, de, ko, es, fr string }
 	dict := map[string]tr{
 		"sub_grounding": {

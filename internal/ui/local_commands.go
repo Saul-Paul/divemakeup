@@ -327,9 +327,34 @@ func LocalCommandConfirmation(action LocalCommandAction, lang Language) string {
 		return localCommandConfirmES[action]
 	case LangFR:
 		return localCommandConfirmFR[action]
+	case LangRU:
+		if v, ok := localCommandConfirmRU[action]; ok {
+			return v
+		}
+		return localCommandConfirmEN[action]
 	default:
 		return localCommandConfirmEN[action]
 	}
+}
+
+var localCommandConfirmRU = map[LocalCommandAction]string{
+	LocalCmdNextStep:      "Переход к следующему шагу",
+	LocalCmdPrevStep:      "Возврат к предыдущему шагу",
+	LocalCmdReplayMarks:   "Пометки на экране повторены",
+	LocalCmdClearMarks:    "Пометки на экране очищены",
+	LocalCmdPause:         "Подсказки приостановлены",
+	LocalCmdResume:        "Подсказки продолжены",
+	LocalCmdMute:          "Микрофон выключен",
+	LocalCmdUnmute:        "Микрофон включён",
+	LocalCmdOpenSkills:    "Открыты «Навыки рабочего стола»",
+	LocalCmdOpenSettings:  "Открыты настройки",
+	LocalCmdSwitchDisplay: "Монитор переключён",
+	LocalCmdOpenSandbox:   "Открыта тренировочная песочница",
+	LocalCmdStop:          "Немедленно остановлено",
+	LocalCmdShowNumbers:   "Показаны номера элементов",
+	LocalCmdHideNumbers:   "Номера скрыты",
+	LocalCmdLockWindow:    "Закреплено только текущее окно",
+	LocalCmdUnlockWindow:  "Закрепление окна снято",
 }
 
 var localCommandConfirmEN = map[LocalCommandAction]string{
@@ -636,6 +661,26 @@ func LocalCommandCheatSheet(lang Language) []LocalCommandHelpItem {
 			{Action: LocalCmdHideNumbers, Phrase: "hide numbers", Description: "Masquer et effacer tous les numéros", Category: "Repères"},
 			{Action: LocalCmdLockWindow, Phrase: "use this window", Description: "Limiter l'exécution à la fenêtre actuelle", Category: "Contrôle"},
 			{Action: LocalCmdUnlockWindow, Phrase: "unlock window", Description: "Lever le verrouillage de fenêtre unique", Category: "Contrôle"},
+		}
+	case LangRU:
+		return []LocalCommandHelpItem{
+			{Action: LocalCmdNextStep, Phrase: "next step", Description: "Перейти к следующему шагу обучения", Category: "Обучение"},
+			{Action: LocalCmdPrevStep, Phrase: "previous step", Description: "Вернуться на шаг назад", Category: "Обучение"},
+			{Action: LocalCmdReplayMarks, Phrase: "replay marks", Description: "Повторить последние подсказки на экране", Category: "Пометки"},
+			{Action: LocalCmdClearMarks, Phrase: "clear marks", Description: "Убрать все пометки с экрана", Category: "Пометки"},
+			{Action: LocalCmdPause, Phrase: "pause", Description: "Приостановить подсказки и ответ", Category: "Управление"},
+			{Action: LocalCmdResume, Phrase: "resume", Description: "Продолжить приостановленные подсказки", Category: "Управление"},
+			{Action: LocalCmdMute, Phrase: "mute", Description: "Выключить микрофон", Category: "Голос"},
+			{Action: LocalCmdUnmute, Phrase: "unmute", Description: "Включить микрофон", Category: "Голос"},
+			{Action: LocalCmdOpenSkills, Phrase: "open skills", Description: "Открыть панель «Навыки рабочего стола»", Category: "Быстро"},
+			{Action: LocalCmdOpenSettings, Phrase: "open settings", Description: "Открыть панель настроек", Category: "Быстро"},
+			{Action: LocalCmdSwitchDisplay, Phrase: "switch display", Description: "Переключить монитор для подсказок", Category: "Быстро"},
+			{Action: LocalCmdOpenSandbox, Phrase: "open sandbox", Description: "Открыть офлайн-песочницу для практики", Category: "Быстро"},
+			{Action: LocalCmdStop, Phrase: "stop", Description: "Немедленно остановить и убрать пометки", Category: "Управление"},
+			{Action: LocalCmdShowNumbers, Phrase: "show numbers", Description: "Пронумеровать кликабельные элементы активного окна", Category: "Пометки"},
+			{Action: LocalCmdHideNumbers, Phrase: "hide numbers", Description: "Скрыть и убрать все номера элементов", Category: "Пометки"},
+			{Action: LocalCmdLockWindow, Phrase: "use this window", Description: "Ограничить управление только текущим окном", Category: "Управление"},
+			{Action: LocalCmdUnlockWindow, Phrase: "unlock window", Description: "Снять ограничение одного окна", Category: "Управление"},
 		}
 	default:
 		return []LocalCommandHelpItem{

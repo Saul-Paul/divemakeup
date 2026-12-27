@@ -66,6 +66,11 @@ var v0711I18nDict = map[string]locale8{
 }
 
 func v0711Label(lang Language, key string) string {
+	if lang == LangRU {
+		if s, ok := ruLookup(ruV0711, key); ok {
+			return s
+		}
+	}
 	entry, ok := v0711I18nDict[key]
 	if !ok {
 		return key

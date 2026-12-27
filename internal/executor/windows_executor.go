@@ -1090,6 +1090,14 @@ var winKeyMap = map[string]struct {
 	"f9": {0x78, false}, "f10": {0x79, false}, "f11": {0x7A, false}, "f12": {0x7B, false},
 }
 
+// cyrillicJcukenVK maps a Russian letter to the virtual-key code of the same physical key
+// on the standard Windows ЙЦУКЕН layout (e.g. Alt+в — menu mnemonic — is VK 'D').
+var cyrillicJcukenVK = map[rune]uint16{
+	'й': 'Q', 'ц': 'W', 'у': 'E', 'к': 'R', 'е': 'T', 'н': 'Y', 'г': 'U', 'ш': 'I', 'щ': 'O', 'з': 'P', 'х': 0xDB, 'ъ': 0xDD,
+	'ф': 'A', 'ы': 'S', 'в': 'D', 'а': 'F', 'п': 'G', 'р': 'H', 'о': 'J', 'л': 'K', 'д': 'L', 'ж': 0xBA, 'э': 0xDE,
+	'я': 'Z', 'ч': 'X', 'с': 'C', 'м': 'V', 'и': 'B', 'т': 'N', 'ь': 'M', 'б': 0xBC, 'ю': 0xBE, 'ё': 0xC0,
+}
+
 func winVirtualKey(token string) (uint16, bool, bool) {
 	t := domain.CanonicalKeyToken(token)
 	if entry, ok := winKeyMap[t]; ok {
@@ -1102,6 +1110,13 @@ func winVirtualKey(token string) (uint16, bool, bool) {
 		}
 		if ch >= '0' && ch <= '9' {
 			return uint16(ch), false, true
+		}
+	}
+	if utf8.RuneCountInString(t) == 1 {
+		for _, r := range t {
+			if vk, ok := cyrillicJcukenVK[r]; ok {
+				return vk, false, true
+			}
 		}
 	}
 	return 0, false, false

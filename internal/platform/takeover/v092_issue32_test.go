@@ -250,6 +250,9 @@ func TestV092WindowsStrippedInjectedEventBoundaries(t *testing.T) {
 	}
 	_, _ = w.processRawEvent(rawInputEvent{kind: rawEscapeUp})
 	advance(2 * time.Second)
+	// Local fork: an automation-injected Escape carrying the CSPRNG-expected source
+	// tag (e.g. the agent closing an open menu) must not revoke the execution epoch.
+	// Physical / untagged / wrong-tag Escape remains fail-closed above.
 	sig, fired = w.processRawEvent(rawInputEvent{
 		kind:      rawEscapeDown,
 		sourceTag: expectedTag,
@@ -258,9 +261,10 @@ func TestV092WindowsStrippedInjectedEventBoundaries(t *testing.T) {
 		extraZero: false,
 		detail:    "windows Esc key",
 	})
-	if !fired || sig.Reason != domain.RevokeEscPause {
-		t.Fatalf("rawEscapeDown with matching ExpectedSourceTag must ALWAYS trigger RevokeEscPause, got fired=%v sig=%+v", fired, sig)
+	if fired {
+		t.Fatalf("rawEscapeDown with matching ExpectedSourceTag must be ignored (synthetic automation Escape), got sig=%+v", sig)
 	}
+	_, _ = w.processRawEvent(rawInputEvent{kind: rawEscapeUp})
 
 	// ExpectedSourceTag == 0 must fail closed even when armed + injected + extraZero.
 	wZero := newWithRunner(&fakeRunner{}, Options{

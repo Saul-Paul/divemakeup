@@ -1670,6 +1670,9 @@ func (e *Engine) runInternal(
 				}
 				act.TargetPoint = gRes.Point
 			}
+			if !resolvedByElementID {
+				mapModelActionToDesktop(&act, stepBefore)
+			}
 			return act, false, nil
 		}
 
@@ -4149,6 +4152,62 @@ func mapActionCropToFull(act *domain.Action, zt grounding.ZoomTransform) error {
 		}
 	}
 	return nil
+}
+
+// mapModelActionToDesktop projects pointer-action coordinates produced by the planner or L2
+// grounding (expressed in composed model image / encoded-frame pixels) into virtual-desktop
+// physical coordinates using the observation's CompositionLayout. It is a no-op for actions
+// without coordinates and for observations without a valid layout (legacy fixtures).
+func mapModelActionToDesktop(act *domain.Action, obs domain.ObservationSnapshot) {
+	if act == nil || !obs.Layout.EncodedSize.Valid() || len(obs.Layout.Tiles) == 0 {
+		return
+	}
+	switch act.Kind {
+	case domain.ActionMove, domain.ActionClick, domain.ActionDoubleClick, domain.ActionRightClick, domain.ActionDrag, domain.ActionScroll:
+	default:
+		return
+	}
+	if act.CoordinateLess {
+		return
+	}
+	mapPoint := func(pt domain.Point) domain.Point {
+		if !pt.Valid() {
+			return pt
+		}
+		if mp, err := obs.Layout.MapModelPoint(pt); err == nil {
+			return mp.DesktopPhysical
+		}
+		// Estimates near display edges (or in gaps between tiled displays) can land marginally
+		// outside the encoded content rect; snap to the nearest tile content rect and retry.
+		bestDist := math.MaxFloat64
+		var best domain.Point
+		found := false
+		for _, tile := range obs.Layout.Tiles {
+			content := tile.ContentTileRect()
+			if !content.Valid() {
+				continue
+			}
+			cx := math.Min(math.Max(pt.X, content.X), content.X+content.Width-0.001)
+			cy := math.Min(math.Max(pt.Y, content.Y), content.Y+content.Height-0.001)
+			dx, dy := cx-pt.X, cy-pt.Y
+			if d := dx*dx + dy*dy; d < bestDist {
+				bestDist = d
+				best = domain.Point{X: cx, Y: cy}
+				found = true
+			}
+		}
+		if !found {
+			return pt
+		}
+		if mp, err := obs.Layout.MapModelPoint(best); err == nil {
+			return mp.DesktopPhysical
+		}
+		return pt
+	}
+	act.TargetPoint = mapPoint(act.TargetPoint)
+	if act.Kind == domain.ActionDrag {
+		act.EndPoint = mapPoint(act.EndPoint)
+	}
 }
 
 // sensitiveRectsInFramePx converts OverlayLocal/DIP SensitiveRects into EncodedJPEG pixel space so

@@ -199,8 +199,8 @@ func (o *dynamicWindowObserver) CaptureDetailed(_ context.Context, req ports.Cap
 
 func TestV075_All8LocalesExecTaskStringsAndFormatStages(t *testing.T) {
 	langs := AllConcreteLanguages()
-	if len(langs) != 8 {
-		t.Fatalf("expected 8 concrete locales, got %d", len(langs))
+	if len(langs) < 8 {
+		t.Fatalf("expected at least 8 concrete locales, got %d", len(langs))
 	}
 	for _, lang := range langs {
 		c := copyFor(lang)

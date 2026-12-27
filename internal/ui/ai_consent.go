@@ -701,6 +701,11 @@ var storeDict = map[string]locale8{
 }
 
 func storeLabel(lang Language, key string) string {
+	if lang == LangRU {
+		if s, ok := ruLookup(ruStore, key); ok {
+			return s
+		}
+	}
 	if e, ok := storeDict[key]; ok {
 		return e.pick(lang)
 	}

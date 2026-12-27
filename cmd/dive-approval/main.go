@@ -47,6 +47,8 @@ func normalizeApprovalLocaleTag(raw string) string {
 		return "es"
 	case s == "fr" || strings.HasPrefix(s, "fr-"):
 		return "fr"
+	case s == "ru" || strings.HasPrefix(s, "ru-"):
+		return "ru"
 	case s == "en" || strings.HasPrefix(s, "en-"):
 		return "en"
 	default:
@@ -158,6 +160,51 @@ type approvalCopy struct {
 }
 
 var approvalCopyTable = map[string]approvalCopy{
+	"ru": {
+		windowTitle:          "Dive Makeup — подтверждение безопасности",
+		title:                "Требуется подтверждение безопасности",
+		sourceLabel:          "Источник",
+		targetLabel:          "Целевое приложение",
+		riskLabel:            "Уровень риска",
+		epochLabel:           "Эпоха",
+		echoLabel:            "Введённый текст",
+		redactedText:         "<скрыто>",
+		sourceRuntime:        "ИИ-исполнитель",
+		sourceMCP:            "MCP-клиент",
+		sourceUI:             "Команда интерфейса",
+		activeWindow:         "Активное окно",
+		riskL3:               "Высокий риск (L3)",
+		riskL2:               "Интерактивное (L2)",
+		riskL1:               "Низкий риск (L1)",
+		riskL0:               "Наблюдение (L0)",
+		notePrefix:           "\nПримечание: %s",
+		actOpenApp:           `Открыть приложение "%s"`,
+		actOpenURL:           "Открыть URL %s",
+		actClick:             "Клик в точке %s",
+		actDoubleClick:       "Двойной клик в точке %s",
+		actRightClick:        "Правый клик в точке %s",
+		actDrag:              "Перетаскивание %s",
+		actScroll:            "Прокрутка окна",
+		actText:              "Ввод текста в целевое окно",
+		actHotkey:            "Нажать сочетание %s",
+		actFocusWindow:       "Переключиться на окно %s",
+		actMove:              "Переместить указатель в %s",
+		actRelease:           "Освободить средства ввода",
+		safetyLabel:          "Безопасность операции",
+		modeFullAuto:         "Полный автомат",
+		modeAIAuto:           "ИИ Авто",
+		modeStandard:         "Спрашивать",
+		modeReadOnly:         "Только чтение",
+		fullAutoWarn:         "Полный автомат пропускает все окна подтверждения и снимает маскирование чувствительных окон для паролей/админ-запросов в ВМ (Esc останавливает). Включить и подтвердить?",
+		fullAutoCancel:       "Отмена",
+		fullAutoConfirm:      "Включить и подтвердить",
+		confirmScroll:        "Подтвердите прочтение всего содержимого",
+		rejectBtn:            "Отклонить",
+		approveBtn:           "Подтвердить действие",
+		truncatedWarning:     payloadTruncatedWarning,
+		deliverApproveFailed: "Не удалось передать подтверждение. Повторите или отклоните.",
+		deliverRejectFailed:  "Не удалось передать отклонение. Повторите.",
+	},
 	"en": {
 		windowTitle:          "Dive Makeup Security Approval",
 		title:                "Security Approval Required",

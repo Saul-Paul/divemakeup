@@ -555,6 +555,11 @@ var activatedRoleI18nDict = map[config.ActivatedRoleCode]locale8{
 
 // v071Label returns the localized string for key across all 8 concrete languages.
 func v071Label(lang Language, key string) string {
+	if lang == LangRU {
+		if s, ok := ruLookup(ruV071, key); ok {
+			return s
+		}
+	}
 	entry, ok := v071I18nDict[key]
 	if !ok {
 		return key

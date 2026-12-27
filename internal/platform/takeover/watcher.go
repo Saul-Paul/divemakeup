@@ -1094,6 +1094,14 @@ func (w *Watcher) processRawEvent(ev rawInputEvent) (ports.TakeoverSignal, bool)
 	if now.IsZero() {
 		now = w.nowFn()
 	}
+	// synthetic tagged Escape (e.g. automation closing an open menu) must not trigger user Esc pause.
+	if ev.kind == rawEscapeDown && w.opts.ExpectedSourceTag != 0 && w.isExpectedSourceTagArmed(now) {
+		tagMatch := ev.sourceTag == w.opts.ExpectedSourceTag
+		win32Trunc := ev.injected && uint32(w.opts.ExpectedSourceTag) != 0 && uint32(ev.sourceTag) == uint32(w.opts.ExpectedSourceTag)
+		if tagMatch || win32Trunc {
+			return ports.TakeoverSignal{}, false
+		}
+	}
 	switch ev.kind {
 	case rawEscapeUp:
 		w.escMu.Lock()

@@ -339,6 +339,11 @@ var v090Strings = map[Language]map[string]string{
 }
 
 func v090Label(lang Language, key string) string {
+	if lang == LangRU {
+		if s, ok := ruLookup(ruV090, key); ok {
+			return s
+		}
+	}
 	if table, ok := v090Strings[lang]; ok {
 		if v, ok := table[key]; ok {
 			return v

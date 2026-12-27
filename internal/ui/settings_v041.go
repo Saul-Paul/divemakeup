@@ -166,7 +166,27 @@ func (sec *V041ControlSection) CancelPendingUpdateCheck() {
 	}
 }
 
+var v041RU = map[string]string{
+	"defaults_restored": "Настройки по умолчанию восстановлены (нажмите «Сохранить изменения», чтобы применить)",
+	"reset_btn":         "Сбросить по умолчанию",
+	"stop_not_empty":    "Аварийная остановка не может быть пустой; восстановлено сочетание по умолчанию.",
+	"shortcut_hint":     "Нажмите на поле сочетания, чтобы записать своё (активные сочетания приостанавливаются на время записи).",
+	"updates_title":     "Обновления программы",
+	"updates_desc":      "Проверка GitHub только по кнопке. Ничего не работает в фоне.",
+	"check_updates":     "Проверить обновления",
+	"checking":          "Проверка...",
+	"open_release":      "Открыть релиз",
+	"check_failed":      "Ошибка проверки: ",
+	"update_avail_fmt":  "Доступно обновление: v%s (текущая v%s). Проверьте SHA256SUMS перед заменой.",
+	"up_to_date_fmt":    "Установлена последняя версия (v%s)",
+}
+
 func v041Text(lang Language, key string) string {
+	if lang == LangRU {
+		if s, ok := v041RU[key]; ok {
+			return s
+		}
+	}
 	type tr struct{ zh, tw, en, ja, de, ko, es, fr string }
 	dict := map[string]tr{
 		"defaults_restored": {

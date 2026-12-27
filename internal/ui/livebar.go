@@ -2372,6 +2372,8 @@ func liveBarLangNativeLabel(lang Language) string {
 		return "Español"
 	case LangFR:
 		return "Français"
+	case LangRU:
+		return "Русский"
 	default:
 		return "English"
 	}

@@ -313,6 +313,11 @@ func isOfficialRemoteSkillAuthor(author string) bool {
 // localizedSkillDisplay resolves an official skill's localized display title and description
 // for lang. Third-party or user-recorded skills fall back safely to fallbackTitle/fallbackDesc.
 func localizedSkillDisplay(lang Language, slug, fallbackTitle, fallbackDesc string) (title, desc string, localized bool) {
+	if lang == LangRU {
+		if t, d, ok := ruSkillCatalogLookup(strings.TrimSpace(slug)); ok {
+			return t, d, true
+		}
+	}
 	entry, ok := officialSkillsCatalogI18n[strings.TrimSpace(slug)]
 	if !ok {
 		return fallbackTitle, fallbackDesc, false

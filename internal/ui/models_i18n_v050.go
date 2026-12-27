@@ -1,11 +1,14 @@
 package ui
 
+import "strings"
+
 // Full 8-language localization table for the v0.5.0 Master-Detail Models & Keys experience,
 // Built-in Local Engine manager, Privacy Stealth toggle, and unsaved draft warnings.
 // Strictly audited by TestNoCJKLeakInNonZHLocales so non-Chinese locales never leak CJK characters.
 
 type locale8 struct {
 	zh, tw, en, ja, de, ko, es, fr string
+	ru                             string
 }
 
 func (l locale8) pick(lang Language) string {
@@ -24,6 +27,11 @@ func (l locale8) pick(lang Language) string {
 		return l.es
 	case LangFR:
 		return l.fr
+	case LangRU:
+		if strings.TrimSpace(l.ru) != "" {
+			return l.ru
+		}
+		return l.en
 	default:
 		return l.en
 	}
@@ -1290,6 +1298,11 @@ var v050Dict = map[string]locale8{
 }
 
 func v050Label(lang Language, key string) string {
+	if lang == LangRU {
+		if s, ok := ruLookup(ruV050, key); ok {
+			return s
+		}
+	}
 	if e, ok := v050Dict[key]; ok {
 		return e.pick(lang)
 	}

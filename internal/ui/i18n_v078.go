@@ -442,6 +442,56 @@ var v078Catalog = map[Language]v078Copy{
 }
 
 func v078For(lang Language) v078Copy {
+	if lang == LangRU {
+		c := v078Catalog[LangEN]
+		c.ThinkingOverlayBadge = "Думаю…"
+		c.ThinkingLiveBarStage = "Читаю экран и готовлю действие…"
+		c.VoiceStoppedByCommand = "Остановлено голосовой командой"
+		c.ClarifyReplyHint = "Ответьте голосом или текстом, чтобы продолжить…"
+		c.LocalVoiceFallbackHint = "Эта модель работает только с текстом — введите текст или включите локальный голос"
+		c.LocalVoiceFallbackBtn = "Включить локальный голос"
+		c.TrayExecPlanning = "Планирование…"
+		c.TrayExecActing = "Выполнение…"
+		c.TrayExecAwaiting = "Ожидает подтверждения"
+		c.TrayExecClarifyShort = "Нужен ответ"
+		c.TrayExecDoneFmt = "Готово (%.1f с)"
+		c.ActionBadgeOpenURL = "Открыть ссылку"
+		c.ActionBadgeOpenApp = "Открыть приложение"
+		c.SettingsWinFluidCursor = "Экспериментальный системный курсор (Windows)"
+		c.SettingsWinFluidPreset = "Тема курсора"
+		c.WinFluidPresetSkydive = "Skydive"
+		c.WinFluidPresetMist = "Туман"
+		c.WinFluidPresetObsidian = "Обсидиан"
+		c.QuickInputExecPlaceholder = "Напишите или скажите, что сделать…"
+		c.LocalVoiceEnablingHint = "Включение локального распознавания речи…"
+		c.LocalVoiceEnabledHint = "Локальный голос включён (офлайн)"
+		c.LocalVoiceNeedModelHint = "Локальный голос включён — выберите и скачайте модель"
+		c.TaskDoneShort = "Готово"
+		c.NumberBadgesShownFmt = "Показано номеров: %d — скажите или напишите «нажми 2»"
+		c.NumberBadgesEmptyHint = "В активном окне нет кликабельных элементов"
+		c.NumberBadgeNotFoundFmt = "Номер %d не найден (показано %d)"
+		c.NumberBadgeClearedHint = "Номера скрыты"
+		c.NumberBadgesScanningHint = "Поиск кликабельных элементов…"
+		c.NumberBadgesExpiredOrEmptyHint = "Нет активных номеров — сначала скажите «покажи номера»"
+		c.NumberBadgesWindowChangedHint = "Активное окно изменилось — скажите «покажи номера» снова"
+		c.LocalCommandUnavailableHint = "Эта локальная команда сейчас недоступна"
+		c.ScrollFollowUpNoDirHint = "Нет недавнего направления прокрутки — сначала скажите «прокрути вниз» или «вверх»"
+		c.SettingsMouseTakeoverTitle = "Политика перехвата мышью"
+		c.SettingsMouseTakeoverDesc = "Останавливает ли движение мыши активную задачу ИИ"
+		c.MouseTakeoverCoexist = "Сосуществовать"
+		c.MouseTakeoverCoexistDesc = "Движение мыши не останавливает; Esc, клавиши или клики останавливают"
+		c.MouseTakeoverStrict = "Строго"
+		c.MouseTakeoverStrictDesc = "Любое движение мыши немедленно останавливает ИИ"
+		c.ModeBadgeFullAuto = "Полный автомат"
+		c.SafetySummaryFullAuto = "Полностью автономное управление ИИ без окон подтверждения (идеально для ВМ; Esc останавливает в любой момент)"
+		c.SafetySummaryAuto = "Управляет обычными приложениями и браузерами напрямую; спрашивает только для терминала, оплаты или удаления"
+		c.SafetySummaryApproval = "Спрашивает подтверждение перед действиями на рабочем столе"
+		c.SafetySummaryReadOnly = "Только подсказки на экране и голосом; никогда не управляет мышью и клавиатурой"
+		c.FullAutoConfirmBody = "Полный автомат пропускает все окна подтверждения и отключает маскирование чувствительных окон, чтобы ИИ мог работать с паролями/админ-запросами в ВМ (Esc всегда останавливает)."
+		c.FullAutoConfirmCancel = "Отмена"
+		c.FullAutoConfirmBtn = "Включить полный автомат"
+		return c
+	}
 	if c, ok := v078Catalog[lang]; ok {
 		return c
 	}

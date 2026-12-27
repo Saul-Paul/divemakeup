@@ -1273,7 +1273,7 @@ func (c Config) Validate() error {
 	}
 
 	switch NormalizeLanguageCode(c.UI.Language) {
-	case "system", "zh", "en", "zh-TW", "ja", "de", "ko", "es", "fr":
+	case "system", "zh", "en", "zh-TW", "ja", "de", "ko", "es", "fr", "ru":
 	default:
 		return fmt.Errorf("%w: unsupported language %q", ErrInvalidConfig, c.UI.Language)
 	}
@@ -1347,7 +1347,7 @@ func (c Config) Validate() error {
 }
 
 // NormalizeLanguageCode normalizes a persisted or BCP-47 UI.Language preference into its canonical
-// token ("system", "zh", "en", "zh-TW", "ja", "de", "ko", "es", "fr") or returns "" if unsupported (Astra R12).
+// token ("system", "zh", "en", "zh-TW", "ja", "de", "ko", "es", "fr", "ru") or returns "" if unsupported (Astra R12).
 func NormalizeLanguageCode(raw string) string {
 	s := strings.ToLower(strings.TrimSpace(strings.ReplaceAll(raw, "_", "-")))
 	if idx := strings.IndexAny(s, ".@"); idx >= 0 {
@@ -1372,6 +1372,8 @@ func NormalizeLanguageCode(raw string) string {
 		return "es"
 	case s == "fr" || strings.HasPrefix(s, "fr-"):
 		return "fr"
+	case s == "ru" || strings.HasPrefix(s, "ru-"):
+		return "ru"
 	default:
 		return ""
 	}

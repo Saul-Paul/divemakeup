@@ -345,6 +345,43 @@ var v076Catalog = map[Language]v076Copy{
 }
 
 func v076For(lang Language) v076Copy {
+	if lang == LangRU {
+		c := v076Catalog[LangEN]
+		c.ModeBadgeAuto = "ИИ Авто"
+		c.ModeBadgeApproval = "Подтверждение"
+		c.ModeBadgeReadOnly = "Только чтение"
+
+		c.ExecCardTitle = "Режим выполнения и безопасность"
+		c.ExecCardDesc = "Выберите, насколько далеко может зайти ИИ. При прямой установке включается режим «ИИ Авто»; его можно сменить в любой момент."
+		c.ExecModeLabel = "Режим работы"
+		c.ExecModeAuto = "ИИ Авто"
+		c.ExecModeAutoDesc = "Обычные клики и ввод выполняются сразу; чувствительные действия по-прежнему спрашивают подтверждение"
+		c.ExecModeApproval = "Режим подтверждения"
+		c.ExecModeApprovalDesc = "Спрашивает подтверждение в зависимости от уровня строгости"
+		c.ExecModeReadOnly = "Тьютор (только чтение)"
+		c.ExecModeReadOnlyDesc = "Только просмотр экрана и подсказки; без управления мышью и клавиатурой"
+		c.ApprovalTierLabel = "Уровень подтверждений"
+		c.TierRelaxedSafe = "Авто (защита включена)"
+		c.TierStandard = "Стандартный"
+		c.TierStrict = "Строгий"
+		c.ExecHardFloorNote = "Пароли, платежи, удаление/отправка, закрытие окон и Enter в терминале всегда защищены жёсткими правилами; нажмите Esc или шевельните мышь, чтобы перехватить управление."
+		c.ExecMASReadOnlyNote = "В сборке App Store доступен только режим тьютора (только чтение) для соответствия правилам песочницы; управление вводом отключено."
+		c.SidebarAuto = "ИИ Авто"
+		c.SidebarApproval = "ИИ Подтверждение"
+		c.QSSafetyAuto = "ИИ Авто (защита включена)"
+		c.QSSafetyApproval = "Режим подтверждения ИИ"
+		c.PermNeededBannerTitle = "Для управления Mac нужно разрешение macOS"
+		c.PermNeededAccessibilityDesc = "Включите Dive Makeup в разделе «Универсальный доступ» в настройках системы."
+		c.PermNeededInputMonDesc = "Включите Dive Makeup в разделе «Мониторинг ввода» в настройках системы."
+		c.PermNeededBothDesc = "Включите Dive Makeup в разделах «Универсальный доступ» и «Мониторинг ввода» в настройках системы."
+		c.OpenAccessibilityBtn = "Открыть «Универсальный доступ»"
+		c.OpenInputMonBtn = "Открыть «Мониторинг ввода»"
+		c.RetryExecBtn = "Повторить включение управления ИИ"
+		c.AccessAccessibilityLabel = "Универсальный доступ"
+		c.AccessInputMonLabel = "Мониторинг ввода"
+		c.AccessExecPermSub = "Для управления ИИ"
+		return c
+	}
 	if c, ok := v076Catalog[lang]; ok {
 		return c
 	}

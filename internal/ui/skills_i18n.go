@@ -508,6 +508,11 @@ var skillsI18nDict = map[string]locale8{
 }
 
 func skillsLabel(lang Language, key string) string {
+	if lang == LangRU {
+		if s, ok := ruLookup(ruSkills, key); ok {
+			return s
+		}
+	}
 	entry, ok := skillsI18nDict[key]
 	if !ok {
 		return key

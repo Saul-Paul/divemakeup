@@ -1463,6 +1463,8 @@ func staleDisplaysNoticeText(lang Language, count int) string {
 		return fmt.Sprintf("%d identifiant(s) d'écran déconnecté(s) précédemment autorisé(s) détecté(s). Cliquez sur « Enregistrer les modifications » pour synchroniser avec les écrans visibles sélectionnés.", count)
 	case LangES:
 		return fmt.Sprintf("Se detectaron %d ID(s) de pantalla desconectada autorizada(s) previamente. Haga clic en «Guardar cambios» para sincronizar con las pantallas visibles seleccionadas.", count)
+	case LangRU:
+		return fmt.Sprintf("Обнаружено устаревших ID отключённых мониторов: %d. Нажмите «Сохранить изменения», чтобы синхронизировать список с выбранными видимыми мониторами.", count)
 	default:
 		return fmt.Sprintf("Detected %d previously authorized disconnected display ID(s). Click Save Changes to sync to the currently selected visible display(s).", count)
 	}

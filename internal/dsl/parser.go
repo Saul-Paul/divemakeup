@@ -6,6 +6,7 @@ import (
 	"math"
 	"strconv"
 	"strings"
+	"unicode"
 	"unicode/utf8"
 
 	"github.com/web-casa/divemakeup/internal/domain"
@@ -604,9 +605,8 @@ func validKeyToken(k string) bool {
 	if len(k) == 0 || len(k) > 32 {
 		return false
 	}
-	for i := 0; i < len(k); i++ {
-		c := k[i]
-		if !((c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') || (c >= '0' && c <= '9') || c == '_' || c == '-') {
+	for _, r := range k {
+		if !(unicode.IsLetter(r) || unicode.IsDigit(r) || r == '_' || r == '-') {
 			return false
 		}
 	}

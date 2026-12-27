@@ -257,6 +257,11 @@ var firstRunI18nDict = map[string]locale8{
 }
 
 func firstRunLabel(lang Language, key string) string {
+	if lang == LangRU {
+		if s, ok := ruLookup(ruFirstRun, key); ok {
+			return s
+		}
+	}
 	entry, ok := firstRunI18nDict[key]
 	if !ok {
 		return key

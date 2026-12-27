@@ -11,6 +11,7 @@ import (
 	"sort"
 	"sync"
 	"time"
+	"unicode"
 )
 
 const (
@@ -498,12 +499,8 @@ func ValidKeyToken(key string) bool {
 	if key == "" || len(key) > maxInputTokenLen {
 		return false
 	}
-	for i := 0; i < len(key); i++ {
-		c := key[i]
-		ok := (c >= 'a' && c <= 'z') ||
-			(c >= 'A' && c <= 'Z') ||
-			(c >= '0' && c <= '9') ||
-			c == '_' || c == '-'
+	for _, r := range key {
+		ok := unicode.IsLetter(r) || unicode.IsDigit(r) || r == '_' || r == '-'
 		if !ok {
 			return false
 		}
